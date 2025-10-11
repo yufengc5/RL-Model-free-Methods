@@ -24,18 +24,37 @@ print('Training...')
 for episode in range(1, 10001):
 
     # TODO: Implement the SARSA algorithm
- 
- 
+
+    state = env.reset()
+    terminated = False
+    # Choose action using epsilon-greedy policy
+    if np.random.rand() < epsilon:
+        action = env.action_space.sample()
+    else:
+        action = np.argmax(Q[state])
+
+    while not terminated:
+        next_state, reward, terminated, _, info = env.step(action)
+        # Choose next action using epsilon-greedy policy
+        if np.random.rand() < epsilon:
+            next_action = env.action_space.sample()
+        else:
+            next_action = np.argmax(Q[next_state])
+        # SARSA update
+        Q[state, action] += lr * (reward + gamma * Q[next_state, next_action] - Q[state, action])
+        G += reward
+        
+        state = next_state
+        action = next_action
 
     # End TODO
 
     # Every 500 episodes, print the average collected reward during training (stored in variable G)
     if episode % 500 == 0:
-        print('Episode {} Total Reward: {}'.format(episode,G/500), 'Epsilon =', epsilon, 'lr =', lr)
-        G=0
+        print('Episode {} Total Reward: {}'.format(episode, G/500), 'Epsilon =', epsilon, 'lr =', lr)
+        G = 0
 
 print('End training...')
-
 
 print('Visualizing policy...')
 # Create and print policy and V for valid states
