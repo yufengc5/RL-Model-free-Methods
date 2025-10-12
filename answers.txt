@@ -1,0 +1,47 @@
+1. Do all algorithms learn the optimal policy? If you run the algorithms several times, you may obtain
+different results. This is typical of RL because there is a lot of stochasticity. Do you find more
+variance of policies in one algorithm? Which one, if it is the case?
+
+
+2. If the algorithms don’t return the optimal policy in some runs, are the policies still reasonable?
+Why?
+
+
+3. We are exploring with a epsilon value relatively high (0.2, see line number 18) in all algorithms.
+Repeat the experiments with different fixed values of epsilon, and also with epsilon starting from
+0.2 and decreasing with the number of experiences to 0.01. What do you observe for the different
+algorithms?
+
+
+4. In the experiments, the value of lr is set to 0.01. This variable represents the α parameter and
+could be too large. Try to reduce it to 0.001 and 0.0001 and explain what do you observe (and
+why) during learning and in the final policy obtained.
+
+
+5. Can you see differences in performance of the algorithms while learning and after learning in testing?
+Why?
+
+
+6. Check if the policy learn and V values are approximately the ones obtained by policy iteration
+in the last lab session. Which is the maximum difference you see?
+
+
+7. Let’s make the differences between algorithms more clear. Uncomment line 252 of Grid.py to
+remove stochasticity in the environment, and uncomment line 82 to penalize even more falling
+in the bad state. Now the environment is deterministic. Run again the algorithms Sarsa and Q-
+learning and compare the results. Can you see differences in the policies? Can you see differences in
+the performance of both algorithm during learning and in test time? Which is better in each case?
+Can you explain these differences? (Hint: one method is on-policy while the other is off-policy)
+
+
+8. Run Monte-Carlo also in the deterministic case (like in the previous point). It is more like Sarsa
+or Monte-Carlo? Do you think Monte-Carlo is on-policy or off-policy? Why?
+
+
+9. Q-learning is off-policy, that means, it learns one policy (the greedy one!) while following another
+policy (the ϵ-greedy in this case) that generates the data. But notice that Q-learning can learn the
+optimal policy following any exploratory policy, even if it is very bad. To prove that, uncomment
+line 20 of the file Q-learning.py setting epsilon to 1. This way, the policy used to collect the data
+is the random policy. Run the program again. As expected, the reward collected during learning
+is very bad and does not improve. But wait, How is the policy learned? What happens with the
+reward collected without exploration? Why?

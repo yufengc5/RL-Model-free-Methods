@@ -33,13 +33,9 @@ for episode in range(1, 10001):
         else:
             action = np.argmax(Q[state])
         next_state, reward, terminated, _, _ = env.step(action)
-        if terminated:
-            Q[state, action] += lr*(reward + gamma * np.max(Q[next_state]) - Q[state, action])
-        else:
-            Q[state, action] += lr*(reward + gamma * np.max(Q[next_state]) - Q[state, action])
 
-        Q[state, action] += lr*(reward + (gamma * np.max(Q[0 if terminated else next_state]))  - Q[state, action])
-
+        # Quan do l'episodi acaba, no fem la maximització sobre l'estat següent
+        Q[state, action] += lr * (reward + (not terminated) * gamma * np.max(Q[next_state]) - Q[state, action])
         state = next_state
         G += reward
     
