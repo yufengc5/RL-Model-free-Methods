@@ -25,7 +25,7 @@ for episode in range(1, 10001):
 
     # TODO: Implement the Monte Carlo algorithm
     # First you have to collect the data from the episode and later update the Q-values
-    episode_data = []
+    trial = []
     state = env.reset()
     terminated = False
     # Generate an episode and store it
@@ -37,13 +37,13 @@ for episode in range(1, 10001):
             action = np.argmax(Q[state])
 
         next_state, reward, terminated, _, _ = env.step(action)
-        episode_data.append((state, action, reward))
+        trial.append((state, action, reward))
         state = next_state
 
     # Update Q-values for each state in the episode. You can implement one-visit or every-visit MC, as you prefer.
     G = 0
-    for state, action, reward in reversed(episode_data):
-        G = reward + gamma * G  
+    for state, action, reward in reversed(trial):
+        G = reward + gamma * G
         Q[state, action] += lr * (G - Q[state, action])
     
     # End TODO
