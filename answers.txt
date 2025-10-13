@@ -2,16 +2,23 @@
 different results. This is typical of RL because there is a lot of stochasticity. Do you find more
 variance of policies in one algorithm? Which one, if it is the case?
 
+While all methods have plenty of variability, due to the small size of the problem and the fact that we ran a limited number of simulations, we weren't able to find any significant differences in variance between the methods. If we had to guess, however, we would presume that Monte Carlo would have higher variance, since the policy is only updated episodically and should have more policy swings, and the initial conditions would in principle matter a lot more.
 
 2. If the algorithms don’t return the optimal policy in some runs, are the policies still reasonable?
 Why?
 
+They are reasonable because they are undoubtably better than random, and clearly lead to considerably good results despite not being strictly optimal.
 
 3. We are exploring with a epsilon value relatively high (0.2, see line number 18) in all algorithms.
 Repeat the experiments with different fixed values of epsilon, and also with epsilon starting from
 0.2 and decreasing with the number of experiences to 0.01. What do you observe for the different
 algorithms?
 
+0.2:
+
+0.01:
+
+0.2 -> 0.01: 
 
 4. In the experiments, the value of lr is set to 0.01. This variable represents the α parameter and
 could be too large. Try to reduce it to 0.001 and 0.0001 and explain what do you observe (and
@@ -45,3 +52,5 @@ line 20 of the file Q-learning.py setting epsilon to 1. This way, the policy use
 is the random policy. Run the program again. As expected, the reward collected during learning
 is very bad and does not improve. But wait, How is the policy learned? What happens with the
 reward collected without exploration? Why?
+
+Essentially, the algorithm performs a random walk through all possible states, and at each state, it estimates the expected value according to the greedy policy. This means that even if its behavior during training appears erratic or suboptimal, the evaluation is still based on the optimal policy learned so far. Because a random walk asymptotically visits every state, the algorithm should eventually converge to a reasonably good policy.
