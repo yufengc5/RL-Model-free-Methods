@@ -24,7 +24,7 @@ algorithms?
 could be too large. Try to reduce it to 0.001 and 0.0001 and explain what do you observe (and
 why) during learning and in the final policy obtained.
 
-
+We observed that while a learning rate of 0.001 worked well, reducing it to 0.0001 led to suboptimal policies due to insufficient learning. This may be because the smaller updates per epoch prevented the model from fully converging to an optimal policy within the given number of epochs.
 
 5. Can you see differences in performance of the algorithms while learning and after learning in testing?
 Why?
