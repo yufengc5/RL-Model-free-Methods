@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from Grid import RussellGrid
 from utils import print_policy
-
+import time
 
 # Monte-Carlo
 
@@ -16,12 +16,19 @@ gamma = 0.999
 
 # You can change these values to see how they affect the results
 lr=0.01
-epsilon = 0.2
+#epsilon = 0.2
+epsilon_start = 0.2
+epsilon_end = 0.01
+epsilon = epsilon_start
 
 G = 0
+
+start_train = time.time()
 print('Training...')
 
 for episode in range(1, 10001):
+    # Uncomment for epsilon decay
+    #epsilon = max(epsilon_end, epsilon_start - (epsilon_start - epsilon_end) * (episode / 10000))
 
     # TODO: Implement the Monte Carlo algorithm
     # First you have to collect the data from the episode and later update the Q-values
@@ -54,7 +61,8 @@ for episode in range(1, 10001):
         G=0
 
 print('End training...')
-
+end_train = time.time()
+print('Training time:', end_train - start_train, 'seconds')
 
 print('Visualizing policy...')
 # Create and print policy and V for valid states
@@ -85,7 +93,7 @@ for i in range(10):
         state, reward, done, _, info = env.step(action)
         env.render()
 
-
+start_test = time.time()
 print('Collecting reward of the policy while testing (no exploration)...')
 G=0
 # Now let's see how much reward your policy can collect in 1000 episodes
@@ -98,3 +106,5 @@ for i in range(1000):
         G = G + reward
 print('Average reward of the policy while testing:', G/1000)
 
+end_test = time.time()
+print('Testing time:', end_test - start_test, 'seconds')
